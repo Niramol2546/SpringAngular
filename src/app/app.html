@@ -1,0 +1,47 @@
+<main class="main-container">
+  <div class="blob"></div>
+  <div class="blob second"></div>
+
+  <div class="login-card">
+    <div class="glass-effect"></div>
+
+    <header class="header">
+      <div class="logo-wrapper">
+        <img src="https://angular.io/assets/images/logos/angular/angular.svg" alt="Angular Logo">
+      </div>
+      <h1>Login</h1>
+      <p>Securely login to your account</p>
+    </header>
+
+    <form (ngSubmit)="onSubmit()" class="form">
+      <div class="input-group">
+        <label>Username</label>
+        <div class="input-wrapper">
+          <input type="text" name="username" [(ngModel)]="user.username" placeholder="Enter your username" required>
+          <span class="focus-border"></span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <input type="password" name="password" [(ngModel)]="user.password" placeholder="••••••••" required>
+          <span class="focus-border"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <span>Sign In</span>
+        <div class="liquid"></div>
+      </button>
+    </form>
+
+    <div class="message-area" *ngIf="message">
+      <div [class]="message.includes('Success') ? 'success-badge' : 'error-badge'">
+        {{ message }}
+      </div>
+    </div>
+  </div>
+</main>
+
+<router-outlet></router-outlet>
